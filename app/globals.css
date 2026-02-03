@@ -1,0 +1,283 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Dark Mode (Default) */
+:root {
+  --background: oklch(0.08 0.01 250);
+  --foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.12 0.01 250 / 0.6);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.1 0.01 250);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.7 0.18 45);
+  --primary-foreground: oklch(0.1 0.01 250);
+  --secondary: oklch(0.15 0.01 250);
+  --secondary-foreground: oklch(0.95 0.01 90);
+  --muted: oklch(0.18 0.01 250);
+  --muted-foreground: oklch(0.6 0.01 90);
+  --accent: oklch(0.65 0.2 30);
+  --accent-foreground: oklch(0.1 0.01 250);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --border: oklch(0.25 0.02 250 / 0.5);
+  --input: oklch(0.15 0.01 250);
+  --ring: oklch(0.7 0.18 45);
+  --chart-1: oklch(0.7 0.18 45);
+  --chart-2: oklch(0.65 0.2 30);
+  --chart-3: oklch(0.6 0.15 60);
+  --chart-4: oklch(0.55 0.12 200);
+  --chart-5: oklch(0.5 0.1 280);
+  --radius: 0.75rem;
+  /* Shadcn sidebar variables (from default light mode config, applied to dark mode root) */
+  --sidebar: oklch(0.205 0 0); /* Using Shadcn's dark mode sidebar background for consistency with root */
+  --sidebar-foreground: oklch(0.985 0 0); /* Using Shadcn's dark mode sidebar foreground */
+  --sidebar-primary: oklch(0.488 0.243 264.376); /* Using Shadcn's dark mode sidebar primary */
+  --sidebar-primary-foreground: oklch(0.985 0 0); /* Using Shadcn's dark mode sidebar primary foreground */
+  --sidebar-accent: oklch(0.269 0 0); /* Using Shadcn's dark mode sidebar accent */
+  --sidebar-accent-foreground: oklch(0.985 0 0); /* Using Shadcn's dark mode sidebar accent foreground */
+  --sidebar-border: oklch(0.269 0 0); /* Using Shadcn's dark mode sidebar border */
+  --sidebar-ring: oklch(0.439 0 0); /* Using Shadcn's dark mode sidebar ring */
+}
+
+/* Light Mode */
+.light {
+  --background: oklch(0.98 0.005 90);
+  --foreground: oklch(0.15 0.01 250);
+  --card: oklch(1 0 0 / 0.95);
+  --card-foreground: oklch(0.15 0.01 250);
+  --popover: oklch(0.98 0.005 90);
+  --popover-foreground: oklch(0.15 0.01 250);
+  --primary: oklch(0.55 0.2 35);
+  --primary-foreground: oklch(0.98 0.01 90);
+  --secondary: oklch(0.94 0.01 90);
+  --secondary-foreground: oklch(0.15 0.01 250);
+  --muted: oklch(0.94 0.01 90);
+  --muted-foreground: oklch(0.4 0.01 250);
+  --accent: oklch(0.5 0.22 30);
+  --accent-foreground: oklch(0.98 0.01 90);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --border: oklch(0.88 0.01 90);
+  --input: oklch(0.96 0.005 90);
+  --ring: oklch(0.55 0.2 35);
+  /* Shadcn sidebar variables (from default light mode config) */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px oklch(0 0 0 / 0.2);
+}
+
+.light .glass {
+  background: oklch(1 0 0 / 0.85);
+  border: 1px solid oklch(0.88 0.01 90);
+  box-shadow: 0 4px 16px oklch(0 0 0 / 0.06);
+}
+
+.light .glass-card {
+  background: oklch(1 0 0 / 0.9);
+  border: 1px solid oklch(0.88 0.01 90);
+  box-shadow: 0 8px 32px oklch(0 0 0 / 0.08);
+}
+
+/* Gradient text utility - orange gradient */
+.gradient-text {
+  background: linear-gradient(135deg, oklch(0.7 0.18 45), oklch(0.65 0.2 30));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Neural network grid background */
+.bg-neural {
+  background-image:
+    radial-gradient(circle at 1px 1px, oklch(0.35 0.02 250 / 0.3) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.light .bg-neural {
+  background-image:
+    radial-gradient(circle at 1px 1px, oklch(0.7 0.02 250 / 0.2) 1px, transparent 0);
+}
+
+/* Glow effects - orange */
+.glow {
+  box-shadow: 0 0 60px oklch(0.7 0.18 45 / 0.4);
+}
+
+.glow-sm {
+  box-shadow: 0 0 30px oklch(0.7 0.18 45 / 0.25);
+}
+
+/* Text glow on hover */
+.text-glow:hover {
+  text-shadow: 0 0 20px oklch(0.7 0.18 45 / 0.5);
+}
+
+/* Animated gradient border */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(var(--angle), oklch(0.7 0.18 45), oklch(0.65 0.2 30), oklch(0.5 0.1 250));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-gradient 4s linear infinite;
+}
+
+@keyframes rotate-gradient {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Data stream animation */
+@keyframes data-stream {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.data-particle {
+  animation: data-stream 8s linear infinite;
+}
+
+/* Interactive hover state */
+.interactive-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-card:hover {
+  border-color: oklch(0.7 0.18 45 / 0.5);
+  box-shadow: 0 12px 40px oklch(0.7 0.18 45 / 0.15);
+  transform: translateY(-2px);
+}
+
+.light .interactive-card:hover {
+  border-color: oklch(0.55 0.2 35 / 0.6);
+  box-shadow: 0 12px 40px oklch(0.55 0.2 35 / 0.12);
+}
+
+/* Light mode gradient text */
+.light .gradient-text {
+  background: linear-gradient(135deg, oklch(0.55 0.2 35), oklch(0.5 0.22 30));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Light mode glow effects */
+.light .glow {
+  box-shadow: 0 0 60px oklch(0.55 0.2 35 / 0.25);
+}
+
+.light .glow-sm {
+  box-shadow: 0 0 30px oklch(0.55 0.2 35 / 0.15);
+}
